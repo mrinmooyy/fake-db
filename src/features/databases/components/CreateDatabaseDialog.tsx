@@ -1,6 +1,5 @@
 import { TextField } from 'atoms'
 import { CreateDialog } from 'organisms'
-import { useDatabases } from '../../../state/DatabasesContext'
 import { useCreateDatabaseForm } from '../hooks/useCreateDatabaseForm'
 
 interface Props {
@@ -12,12 +11,8 @@ export default function CreateDatabaseDialog({
     open,
     onClose,
 }: Props) {
-    const { dispatch } = useDatabases()
 
-    const { name, setName, submit } = useCreateDatabaseForm({
-        onCreate: (name) => dispatch({ type: 'create', name }),
-        onClose,
-    })
+    const { name, setName, submit } = useCreateDatabaseForm({ onClose })
 
     return (
         <CreateDialog
