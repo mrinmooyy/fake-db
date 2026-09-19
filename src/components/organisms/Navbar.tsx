@@ -2,9 +2,9 @@ import {
     AppBar,
     Toolbar,
     Typography,
-    IconButton
-} from '@mui/material'
-import MoreVertIcon from '@mui/icons-material/MoreVert'
+    IconButton,
+    MoreVertIcon
+} from 'atoms'
 
 export default function Navbar() {
     return (

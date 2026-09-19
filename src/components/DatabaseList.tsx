@@ -4,7 +4,7 @@ import {
 } from '@mui/material'
 import AddIcon from '@mui/icons-material/Add'
 import { useState } from 'react'
-import CreateDatabaseDialog from './CreateDatabaseDialog'
+import CreateDatabaseDialog from '../features/databases/components/CreateDatabaseDialog'
 import { useDatabases } from '../state/DatabasesContext'
 import DatabaseToolbar, { type ViewMode } from './DatabaseToolbar'
 import DatabaseCard from './DatabaseCard'
