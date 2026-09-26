@@ -6,7 +6,8 @@ import AddIcon from '@mui/icons-material/Add'
 import { useState } from 'react'
 import CreateDatabaseDialog from '../features/databases/components/CreateDatabaseDialog'
 import { useDatabases } from '../state/DatabasesContext'
-import DatabaseToolbar, { type ViewMode } from './DatabaseToolbar'
+import DatabaseToolbar from '../features/databases/components/DatabaseToolbar'
+import type { ViewMode } from 'molecules'
 import DatabaseCard from '../features/databases/components/DatabaseCard'
 
 export default function DatabaseList() {
