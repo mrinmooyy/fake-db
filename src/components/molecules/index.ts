@@ -1,4 +1,4 @@
-export { default as ItemCard } from './ItemCard
+export { default as ItemCard } from './ItemCard'
 
 export { default as SortMenu } from './SortMenu'
 export type { SortOption } from './SortMenu'
