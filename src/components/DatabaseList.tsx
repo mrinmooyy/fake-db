@@ -7,7 +7,7 @@ import { useState } from 'react'
 import CreateDatabaseDialog from '../features/databases/components/CreateDatabaseDialog'
 import { useDatabases } from '../state/DatabasesContext'
 import DatabaseToolbar, { type ViewMode } from './DatabaseToolbar'
-import DatabaseCard from './DatabaseCard'
+import DatabaseCard from '../features/databases/components/DatabaseCard'
 
 export default function DatabaseList() {
     const { databases, dispatch } = useDatabases()

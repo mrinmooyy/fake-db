@@ -1,22 +1,23 @@
-import {
-    Card,
-    CardActionArea,
-    Box,
-    Typography
-} from '@mui/material'
-import FolderIcon from '@mui/icons-material/Folder'
-import type { Database } from '../types'
+import type { ReactNode } from 'react'
+import { Card, CardActionArea, Box, Typography } from 'atoms'
 
 interface Props {
-    database: Database
+    icon: ReactNode
+    title: string
+    description: ReactNode
     view: 'tile' | 'list'
 }
 
-export default function DatabaseCard({ database, view }: Props) {
+export default function ItemCard({
+    icon,
+    title,
+    description,
+    view,
+}: Props) {
     const tile = view === 'tile'
 
     return (
-        <Card variant='outlined'>
+        <Card variant="outlined">
             <CardActionArea
                 sx={{
                     display: 'flex',
@@ -27,14 +28,20 @@ export default function DatabaseCard({ database, view }: Props) {
                     p: 2,
                 }}
             >
-                <FolderIcon
-                    color='primary'
-                    sx={{ fontSize: tile ? 48 : 28 }}
-                />
+                <Box
+                    sx={{
+                        display: 'flex',
+                        flexShrink: 0,
+                        fontSize: tile ? 48 : 28,
+                    }}
+                >
+                    {icon}
+                </Box>
                 <Box
                     sx={{
                         minWidth: 0,
-                        textAlign: tile ? 'center' : 'left'
+                        maxWidth: '100%',
+                        textAlign: tile ? 'center' : 'left',
                     }}
                 >
                     <Typography
@@ -42,16 +49,13 @@ export default function DatabaseCard({ database, view }: Props) {
                             fontFamily: 'monospace',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
-                            whiteSpace: 'nowrap'
+                            whitespace: 'nowrap',
                         }}
                     >
-                        {database.name}
+                        {title}
                     </Typography>
-                    <Typography
-                        variant="caption"
-                        color="text.secondary"
-                    >
-                        {database.tables.length} tables
+                    <Typography variant='caption' color='text.secondary'>
+                        {description}
                     </Typography>
                 </Box>
             </CardActionArea>
