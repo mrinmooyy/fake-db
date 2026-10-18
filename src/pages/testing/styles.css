@@ -1,0 +1,16 @@
+#root-prototype {
+    height: '100%';
+    width: '100%';
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#container-prototype {
+    height: '50%';
+    width: '50%';
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid ;
+}

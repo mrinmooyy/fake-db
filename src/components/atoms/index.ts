@@ -11,6 +11,7 @@ export { default as DialogTitle } from "@mui/material/DialogTitle"
 export { default as IconButton } from "@mui/material/IconButton"
 export { default as Menu } from "@mui/material/Menu"
 export { default as MenuItem } from "@mui/material/MenuItem"
+export { Spinner } from './Spinner'
 export { default as TextField } from "@mui/material/TextField"
 export { default as ToggleButton } from "@mui/material/ToggleButton"
 export { default as ToggleButtonGroup } from "@mui/material/ToggleButtonGroup"

@@ -4,11 +4,11 @@ import {
 } from '@mui/material'
 import AddIcon from '@mui/icons-material/Add'
 import { useState } from 'react'
-import CreateDatabaseDialog from '../features/databases/components/CreateDatabaseDialog'
-import { useDatabases } from '../state/DatabasesContext'
-import DatabaseToolbar from '../features/databases/components/DatabaseToolbar'
+import CreateDatabaseDialog from './CreateDatabaseDialog'
+import { useDatabases } from '../../../state/DatabasesContext'
+import DatabaseToolbar from './DatabaseToolbar'
 import type { ViewMode } from 'molecules'
-import DatabaseCard from '../features/databases/components/DatabaseCard'
+import DatabaseCard from './DatabaseCard'
 
 export default function DatabaseList() {
     const { databases, dispatch } = useDatabases()
