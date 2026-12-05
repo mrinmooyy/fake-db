@@ -20,6 +20,7 @@ export default function Navbar() {
     function confirmClear() {
         try {
             clearPersistedData()
+            setMode('light')
             closeConfirmation()
         } catch {
             setClearFailed(true)

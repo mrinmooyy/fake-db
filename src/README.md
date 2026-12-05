@@ -1,6 +1,6 @@
 # Source overview
 
-[main.tsx](main.tsx) mounts React in strict mode, loads the global styles, and places both routes under `DatabasesProvider`. The root route renders [App.tsx](App.tsx), which composes the navigation bar and database list. The [pages guide](pages/README.md) describes the prototype route.
+[main.tsx](main.tsx) mounts React in strict mode, loads the global styles, and wraps all routes in the Redux and theme providers. The theme provider restores the browser's saved mode on each page. The root route renders [App.tsx](App.tsx), which composes the navigation bar and database list. The [pages guide](pages/README.md) describes the prototype route.
 
 | Area | Responsibility |
 | --- | --- |
