@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 package-lock.json
+prompt.txt
 
 # Editor directories and files
 .vscode/*
