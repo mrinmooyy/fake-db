@@ -6,6 +6,8 @@ interface Props {
     title: string
     description: ReactNode
     view: 'tile' | 'list'
+    href: string
+    openInNewTab?: boolean
 }
 
 export default function ItemCard({
@@ -13,12 +15,18 @@ export default function ItemCard({
     title,
     description,
     view,
+    href,
+    openInNewTab = false,
 }: Props) {
     const tile = view === 'tile'
 
     return (
         <Card variant="outlined">
             <CardActionArea
+                component="a"
+                href={href}
+                target={openInNewTab ? '_blank' : undefined}
+                rel={openInNewTab ? 'noopener noreferrer' : undefined}
                 sx={{
                     display: 'flex',
                     flexDirection: tile ? 'column' : 'row',

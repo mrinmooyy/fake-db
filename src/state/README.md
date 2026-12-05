@@ -1,6 +1,6 @@
 # Database state
 
-[DatabasesContext.tsx](DatabasesContext.tsx) exposes the shared collection and its dispatch function through `useDatabases()`. Consumers must render under `DatabasesProvider`. The provider initializes an empty array and keeps it in memory for its lifetime. Reloading the app resets the collection.
+[DatabasesContext.tsx](DatabasesContext.tsx) connects React to the Redux store. Components under `DatabasesProvider` can access the shared collection and dispatch actions through [useDatabases()](useDatabases.ts). The [store](databasesStore.ts) loads its initial snapshot from `localStorage` under `fake-db:v1` and saves the collection after each state change.
 
 ## Reducer actions
 

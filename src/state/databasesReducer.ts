@@ -8,7 +8,8 @@ export type Action =
     | { type: 'delete'; id: string }
     | { type: 'sort'; key: SortKey }
 
-export function databasesReducer(state: Database[], action: Action): Database[] {
+export function databasesReducer(state: Database[] | undefined, action: Action): Database[] {
+    state ??= []
     switch (action.type) {
         case "create":
             return [
@@ -23,5 +24,7 @@ export function databasesReducer(state: Database[], action: Action): Database[] 
             return state.filter((db) => db.id !== action.id);
         case 'sort':
             return sortDatabases(state, action.key)
+        default:
+            return state
     }
 }

@@ -14,6 +14,8 @@ export default function DatabaseCard({ database, view }: Props) {
             title={database.name}
             description={`${database.tables.length} tables`}
             view={view}
+            href={`/${encodeURIComponent(database.name)}`}
+            openInNewTab
         />
     )
 }
