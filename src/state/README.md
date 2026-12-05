@@ -8,7 +8,7 @@
 
 | Action | Effect |
 | --- | --- |
-| `create` | Appends a database with a generated ID, the supplied name, the current timestamp, and an empty table array. |
+| `create` | Appends a database with a generated ID, the supplied name, the current timestamp, and an empty table array. Skips names that already exist after ignoring case and surrounding whitespace. |
 | `rename` | Updates the name on entries with the supplied ID. |
 | `delete` | Removes entries with the supplied ID. |
 | `sort` | Reorders the collection using the supplied sort key. |

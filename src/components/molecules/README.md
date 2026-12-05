@@ -14,6 +14,10 @@ Options can supply custom content and a checked state. Checkable options stay op
 
 [ViewModeToggle.tsx](ViewModeToggle.tsx) is controlled by a `tile` or `list` value. It ignores the null value emitted when the active button is pressed again, so a mode stays selected.
 
+## Toast
+
+[Toast.tsx](Toast.tsx) shows a dismissible message with a severity and automatically closes after five seconds.
+
 ## ItemCard
 
 [ItemCard.tsx](ItemCard.tsx) accepts an icon, title, description, and view mode. Tile mode centers a vertical layout with a larger icon. List mode uses a horizontal layout with a smaller icon. The database feature supplies the text and icon. The current props expose no activation callback or link, even though the card renders a Material UI `CardActionArea`.

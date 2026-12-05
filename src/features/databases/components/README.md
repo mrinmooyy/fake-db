@@ -10,7 +10,7 @@
 
 ## CreateDatabaseDialog and DatabaseCard
 
-[CreateDatabaseDialog.tsx](CreateDatabaseDialog.tsx) connects the shared dialog and name field to [the creation hook](../hooks/README.md). [DatabaseCard.tsx](DatabaseCard.tsx) supplies the folder icon, database name, and table count to the shared item card.
+[CreateDatabaseDialog.tsx](CreateDatabaseDialog.tsx) connects the shared dialog and name field to [the creation hook](../hooks/README.md). It shows a warning toast when the submitted name already exists. [DatabaseCard.tsx](DatabaseCard.tsx) supplies the folder icon, database name, and table count to the shared item card.
 
 ## Keeping this README current
 

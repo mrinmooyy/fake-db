@@ -9,10 +9,16 @@ export type Action =
     | { type: 'sort'; key: SortKey }
     | { type: 'clear' }
 
+export function hasDatabaseName(databases: Database[], name: string): boolean {
+    const normalizedName = name.trim().toLowerCase()
+    return databases.some(database => database.name.trim().toLowerCase() === normalizedName)
+}
+
 export function databasesReducer(state: Database[] | undefined, action: Action): Database[] {
     state ??= []
     switch (action.type) {
         case "create":
+            if (hasDatabaseName(state, action.name)) return state
             return [
                 ...state,
                 { id: uid('id'), name: action.name, createdAt: Date.now(), tables: [] },

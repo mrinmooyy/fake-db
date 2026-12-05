@@ -1,4 +1,5 @@
 // components
+export { default as Alert } from "@mui/material/Alert"
 export { default as AppBar } from "@mui/material/AppBar"
 export { default as Box } from "@mui/material/Box"
 export { default as Button } from "@mui/material/Button"
@@ -11,6 +12,7 @@ export { default as DialogTitle } from "@mui/material/DialogTitle"
 export { default as IconButton } from "@mui/material/IconButton"
 export { default as Menu } from "@mui/material/Menu"
 export { default as MenuItem } from "@mui/material/MenuItem"
+export { default as Snackbar } from "@mui/material/Snackbar"
 export { Spinner } from './Spinner'
 export { default as Switch } from "@mui/material/Switch"
 export { default as TextField } from "@mui/material/TextField"
