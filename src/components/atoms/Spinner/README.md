@@ -1,5 +1,4 @@
-### note:
-- if multiple spinners render on page, all will have same id
+> **Multiple instances.** If you add an HTML ID to the spinner, give each instance a unique ID so multiple spinners can appear on the same page.
 
 # Spinner
 
