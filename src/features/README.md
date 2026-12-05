@@ -1,0 +1,3 @@
+# Features
+
+[Databases](databases/README.md) owns the home screen's database workflow. Its components use shared UI from [components](../components/README.md) and read or dispatch collection updates through [state](../state/README.md).

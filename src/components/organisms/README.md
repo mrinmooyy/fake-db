@@ -1,0 +1,9 @@
+# Organisms
+
+## CreateDialog
+
+[CreateDialog.tsx](CreateDialog.tsx) is the shared creation form shell. The caller controls visibility and supplies the title, fields, and handlers. Form submission prevents browser navigation and invokes `onSubmit`. Cancel and Material UI dismissal invoke `onClose`. The optional `submitDisabled` prop controls the submit button, while field validation belongs to the caller. The default button label is “Create”.
+
+## Navbar
+
+[Navbar.tsx](Navbar.tsx) renders the application title and a “More options” button. The button currently has no handler.
