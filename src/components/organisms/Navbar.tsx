@@ -4,7 +4,7 @@ import {
     AppBar, Box, DarkModeIcon, IconButton, LightModeIcon, MoreVertIcon, Switch, Toolbar, Typography,
 } from 'atoms'
 import { ConfirmDialog, DropdownMenu } from 'molecules'
-import { clearPersistedData } from '../../state/databasesStore'
+import { clearSavedDatabases } from '../../state/databasesStore'
 
 export default function Navbar() {
     const { mode, setMode } = useColorScheme()
@@ -19,8 +19,7 @@ export default function Navbar() {
 
     function confirmClear() {
         try {
-            clearPersistedData()
-            setMode('light')
+            clearSavedDatabases()
             closeConfirmation()
         } catch {
             setClearFailed(true)

@@ -2,8 +2,7 @@ import { legacy_createStore } from 'redux'
 import type { Database } from '../types'
 import { databasesReducer, type Action } from './databasesReducer'
 
-const storagePrefix = 'fake-db:'
-const storageKey = `${storagePrefix}v1`
+const storageKey = 'fake-db:v1'
 
 function isDatabase(value: unknown): value is Database {
     if (!value || typeof value !== 'object') return false
@@ -61,11 +60,8 @@ function resetDatabases() {
     }
 }
 
-export function clearPersistedData() {
-    for (let index = localStorage.length - 1; index >= 0; index--) {
-        const key = localStorage.key(index)
-        if (key?.startsWith(storagePrefix)) localStorage.removeItem(key)
-    }
+export function clearSavedDatabases() {
+    localStorage.removeItem(storageKey)
     resetDatabases()
 }
 

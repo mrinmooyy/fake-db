@@ -6,7 +6,7 @@
 
 ## Navbar
 
-[Navbar.tsx](Navbar.tsx) renders the application title and a More options dropdown with a sun-and-moon theme switch and a clear-data action that opens a confirmation dialog.
+[Navbar.tsx](Navbar.tsx) renders the application title and a More options dropdown with a sun-and-moon theme switch and a clear-data action. The confirmation clears the saved database list and preserves the selected theme.
 
 ## Keeping this README current
 

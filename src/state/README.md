@@ -17,7 +17,7 @@ The reducer uses names as supplied. The creation form handles trimming and empty
 
 ## Theme preference
 
-[themeStorage.ts](themeStorage.ts) stores the light or dark mode under `fake-db:theme-mode`. The theme provider restores it on every route, and clearing saved data removes the preference and restores the light default.
+[themeStorage.ts](themeStorage.ts) stores the light or dark mode under `fake-db:theme-mode`. The theme provider restores it on every route. Clearing saved data removes the database snapshot under `fake-db:v1` and preserves the theme preference.
 
 ## Keeping this README current
 
