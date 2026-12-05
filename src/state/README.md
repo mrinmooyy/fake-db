@@ -14,3 +14,7 @@
 | `sort` | Reorders the collection using the supplied sort key. |
 
 The reducer uses names as supplied. The creation form handles trimming and empty-name checks. Sorting applies once per dispatch, and a later create appends to the current order. The reducer currently generates the ID and timestamp itself, so replaying a create action can produce different values.
+
+## Keeping this README current
+
+When you change code, configuration, or behavior covered by this README, update this README in the same change. Update any other project READMEs the change affects.

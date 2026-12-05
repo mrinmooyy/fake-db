@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { createTheme, ThemeProvider } from '@mui/material/styles'
 import './index.css'
 import './variables.css'
 import App from './App.tsx'
@@ -9,16 +10,23 @@ import { Prototype } from './pages/testing/Prototype.tsx'
 import { DatabasesProvider } from './state/DatabasesContext.tsx'
 import { BrowserRouter, Routes, Route } from 'react-router'
 
+const theme = createTheme({
+  cssVariables: { colorSchemeSelector: 'data' },
+  colorSchemes: { light: true, dark: true },
+})
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <DatabasesProvider>
-      <BrowserRouter>
-      <Routes>
-        <Route path='/' element ={<App/>}/>
-        <Route path='/prototype' element ={<Prototype/>}/>
-        <Route path='/:dbName' element={<DatabasePage />} />
-      </Routes>
-      </BrowserRouter>
-    </DatabasesProvider>
+    <ThemeProvider theme={theme} defaultMode="light" storageManager={null}>
+      <DatabasesProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<App />} />
+            <Route path="/prototype" element={<Prototype />} />
+            <Route path="/:dbName" element={<DatabasePage />} />
+          </Routes>
+        </BrowserRouter>
+      </DatabasesProvider>
+    </ThemeProvider>
   </StrictMode>,
 )

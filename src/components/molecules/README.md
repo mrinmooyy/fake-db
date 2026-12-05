@@ -2,7 +2,13 @@
 
 ## SortMenu
 
-[SortMenu.tsx](SortMenu.tsx) accepts a readonly list of options with string keys and display labels. The generic key type flows through to `onSelect`, allowing the caller to use a specific union such as the database feature's `SortKey`. Each instance owns its menu anchor and generates an ID for the trigger's accessibility attributes. Selecting an option calls the parent and closes the menu. The caller owns the sort operation and its result.
+[SortMenu.tsx](SortMenu.tsx) supplies the Sort button to [DropdownMenu.tsx](DropdownMenu.tsx). The shared dropdown accepts options with string keys and labels, supplies the trigger's accessibility attributes, and passes the selected key to the caller.
+
+Options can supply custom content and a checked state. Checkable options stay open when selected and expose their state to assistive technology.
+
+## ConfirmDialog
+
+[ConfirmDialog.tsx](ConfirmDialog.tsx) accepts a title, message, confirmation label, and callbacks. Cancel receives initial focus.
 
 ## ViewModeToggle
 
@@ -11,3 +17,7 @@
 ## ItemCard
 
 [ItemCard.tsx](ItemCard.tsx) accepts an icon, title, description, and view mode. Tile mode centers a vertical layout with a larger icon. List mode uses a horizontal layout with a smaller icon. The database feature supplies the text and icon. The current props expose no activation callback or link, even though the card renders a Material UI `CardActionArea`.
+
+## Keeping this README current
+
+When you change code, configuration, or behavior covered by this README, update this README in the same change. Update any other project READMEs the change affects.

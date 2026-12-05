@@ -2,4 +2,6 @@
     --black: #1e1e1e;
     --gray: #666;
     --light-gray: #b5b5b5;
+    --app-background: var(--mui-palette-background-default);
+    --app-text: var(--mui-palette-text-primary);
 }

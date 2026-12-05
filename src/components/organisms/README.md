@@ -6,4 +6,8 @@
 
 ## Navbar
 
-[Navbar.tsx](Navbar.tsx) renders the application title and a “More options” button. The button currently has no handler.
+[Navbar.tsx](Navbar.tsx) renders the application title and a More options dropdown with a sun-and-moon theme switch and a clear-data action that opens a confirmation dialog.
+
+## Keeping this README current
+
+When you change code, configuration, or behavior covered by this README, update this README in the same change. Update any other project READMEs the change affects.

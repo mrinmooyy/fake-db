@@ -7,3 +7,7 @@ The app exposes three component import aliases. Their entry points live in the c
 - [Organisms](organisms/README.md) provide larger UI compositions such as the navigation bar and creation dialog.
 
 The [database feature](../features/databases/README.md) supplies domain data to these components and handles database actions.
+
+## Keeping this README current
+
+When you change code, configuration, or behavior covered by this README, update this README in the same change. Update any other project READMEs the change affects.

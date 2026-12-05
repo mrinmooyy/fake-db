@@ -2,7 +2,8 @@ import { legacy_createStore } from 'redux'
 import type { Database } from '../types'
 import { databasesReducer, type Action } from './databasesReducer'
 
-const storageKey = 'fake-db:v1'
+const storagePrefix = 'fake-db:'
+const storageKey = `${storagePrefix}v1`
 
 function isDatabase(value: unknown): value is Database {
     if (!value || typeof value !== 'object') return false
@@ -37,10 +38,12 @@ function rootReducer(state: { databases: Database[] } | undefined, action: Actio
 export const databasesStore = legacy_createStore(rootReducer, { databases: loadDatabases() })
 
 let previousDatabases = databasesStore.getState().databases
+let resetting = false
 databasesStore.subscribe(() => {
     const { databases } = databasesStore.getState()
     if (databases === previousDatabases) return
     previousDatabases = databases
+    if (resetting) return
 
     try {
         localStorage.setItem(storageKey, JSON.stringify(databases))
@@ -48,3 +51,30 @@ databasesStore.subscribe(() => {
         console.warn('Could not save databases to localStorage.', error)
     }
 })
+
+function resetDatabases() {
+    resetting = true
+    try {
+        databasesStore.dispatch({ type: 'clear' })
+    } finally {
+        resetting = false
+    }
+}
+
+export function clearPersistedData() {
+    for (let index = localStorage.length - 1; index >= 0; index--) {
+        const key = localStorage.key(index)
+        if (key?.startsWith(storagePrefix)) localStorage.removeItem(key)
+    }
+    resetDatabases()
+}
+
+if (typeof window !== 'undefined') {
+    window.addEventListener('storage', (event) => {
+        if (event.storageArea === localStorage && event.newValue === null
+            && (event.key === storageKey || event.key === null)
+            && localStorage.getItem(storageKey) === null) {
+            resetDatabases()
+        }
+    })
+}

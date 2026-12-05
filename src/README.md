@@ -18,3 +18,7 @@
 ## Global styles
 
 [index.css](index.css) sets box sizing and sizes the application root to the dynamic viewport height. [variables.css](variables.css) defines the shared color properties used by the Spinner and prototype page.
+
+## Keeping this README current
+
+When you change code, configuration, or behavior covered by this README, update this README in the same change. Update any other project READMEs the change affects.
