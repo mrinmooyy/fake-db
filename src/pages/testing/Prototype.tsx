@@ -6,7 +6,7 @@ function Prototype() {
         <div id="root-prototype">
             <div id="container-prototype">
                 <Spinner
-                    size='100px'
+                    size='75px'
                 />
             </div>
         </div>

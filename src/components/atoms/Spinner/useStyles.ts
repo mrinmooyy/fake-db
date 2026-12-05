@@ -1,27 +1,8 @@
-
-
-type Components = 
-'spinner-root' 
-
-function layoutStyles({styles, component}: {styles: any, component: Components}) {
-    const layoutStyleJson = {
-        'spinner-root': {
-            width: styles?.size,
-            height: styles?.size
-        }
+function layoutStyles({ size }: { size: string }) {
+    return {
+        width: size,
+        height: size,
     }
-    return layoutStyleJson[component];
 }
 
-function themeStyles({styles, component}: {styles: any, component: Components}) {
-    const themeStyleJson = {
-        'spinner-root': {
-        }
-    }   
-    return themeStyleJson[component];
-}
-
-export { 
-    layoutStyles, 
-    themeStyles 
-}
+export { layoutStyles }
