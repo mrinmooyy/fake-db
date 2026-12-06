@@ -32,7 +32,7 @@ export default function CreateDatabaseDialog({
 
     return (
         <>
-            <CreateDialog open={open} title="New Database" onSubmit={submit} onClose={closeDialog}>
+            <CreateDialog open={open} title="Create Database" onSubmit={submit} onClose={closeDialog}>
                 <TextField
                     autoFocus
                     fullWidth

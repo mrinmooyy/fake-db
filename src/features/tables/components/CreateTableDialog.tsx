@@ -29,7 +29,7 @@ export default function CreateTableDialog({ open, onClose }: Props) {
                 id="create-table-title"
                 sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
             >
-                Create a new table
+                Create Table
                 <IconButton aria-label="Close" onClick={onClose}>
                     <CloseIcon />
                 </IconButton>

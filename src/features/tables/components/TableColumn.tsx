@@ -5,14 +5,18 @@ import { columnTypes, type ColumnType } from '../columnTypes'
 interface Props {
     id: number
     index: number
+    label: string
     type: ColumnType
+    onLabelChange: (id: number, label: string) => void
     onTypeChange: (id: number, value: string) => void
     onMove: (id: number, to: number) => void
     onDragStart: (event: PointerEvent<HTMLButtonElement>, id: number) => void
     dragPosition: { left: number; top: number; width: number; height: number } | null
 }
 
-export default function TableColumn({ id, index, type, onTypeChange, onMove, onDragStart, dragPosition }: Props) {
+export default function TableColumn({
+    id, index, label, type, onLabelChange, onTypeChange, onMove, onDragStart, dragPosition,
+}: Props) {
     return (
         <Box component="li" data-column-id={id} sx={{ minHeight: dragPosition?.height }}>
             <Box
@@ -21,7 +25,7 @@ export default function TableColumn({ id, index, type, onTypeChange, onMove, onD
                     border: 1,
                     borderColor: 'divider',
                     borderRadius: 1,
-                    p: 2,
+                    p: { xs: 0.5, sm: 1, md: 2 },
                     pt: 0.5,
                     ...(dragPosition && {
                         position: 'fixed',
@@ -48,6 +52,15 @@ export default function TableColumn({ id, index, type, onTypeChange, onMove, onD
                 >
                     <DragIndicatorIcon fontSize="small" sx={{ transform: 'rotate(90deg)' }} />
                 </IconButton>
+                <TextField
+                    id={`table-column-label-${id}`}
+                    label="Column label"
+                    fullWidth
+                    size="small"
+                    value={label}
+                    onChange={(event) => onLabelChange(id, event.target.value)}
+                    sx={{ mb: 2 }}
+                />
                 <TextField
                     id={`table-column-type-${id}`}
                     label={`Column ${id} type`}
