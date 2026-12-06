@@ -1,13 +1,9 @@
-import {
-    Box,
-    Fab,
-} from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
+import { Box } from 'atoms'
 import { useState } from 'react'
 import CreateDatabaseDialog from './CreateDatabaseDialog'
 import { useDatabases } from '../../../state/useDatabases'
 import DatabaseToolbar from './DatabaseToolbar'
-import type { ViewMode } from 'molecules'
+import { CreateFab, type ViewMode } from 'molecules'
 import DatabaseCard from './DatabaseCard'
 
 export default function DatabaseList() {
@@ -49,18 +45,7 @@ export default function DatabaseList() {
                     />
                 ))}
             </Box>
-            <Fab
-                color="primary"
-                aria-label="New database"
-                sx={{
-                    position: 'fixed',
-                    bottom: 24,
-                    right: 24
-                }}
-                onClick={() => setCreating(true)}
-            >
-                <AddIcon />
-            </Fab>
+            <CreateFab label="New database" onClick={() => setCreating(true)} />
             <CreateDatabaseDialog
                 open={creating}
                 onClose={() => setCreating(false)}

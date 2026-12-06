@@ -1,5 +1,9 @@
 # Molecules
 
+## CreateFab
+
+[CreateFab.tsx](CreateFab.tsx) provides the fixed-position add button used on the home and database pages. Each page supplies its accessible label and dialog-opening callback.
+
 ## SortMenu
 
 [SortMenu.tsx](SortMenu.tsx) supplies the Sort button to [DropdownMenu.tsx](DropdownMenu.tsx). The shared dropdown accepts options with string keys and labels, supplies the trigger's accessibility attributes, and passes the selected key to the caller.
