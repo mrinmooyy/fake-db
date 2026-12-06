@@ -34,6 +34,7 @@ export default function CreateDatabaseDialog({
         <>
             <CreateDialog open={open} title="Create Database" onSubmit={submit} onClose={closeDialog}>
                 <TextField
+                    autoComplete="off"
                     autoFocus
                     fullWidth
                     label="Name"

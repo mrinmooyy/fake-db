@@ -1,19 +1,20 @@
-import { useState } from 'react'
-import { CreateFab } from 'molecules'
+import { useParams } from 'react-router'
+import { Typography } from 'atoms'
 import { Navbar } from 'organisms'
-import CreateTableDialog from '../features/tables/components/CreateTableDialog'
+import DatabaseTables from '../features/tables/components/DatabaseTables'
+import { useDatabases } from '../state/useDatabases'
 
 export default function DatabasePage() {
-    const [creatingTable, setCreatingTable] = useState(false)
+    const { dbName } = useParams()
+    const { databases } = useDatabases()
+    const database = databases.find((entry) => entry.name === dbName)
 
     return (
         <>
             <Navbar />
-            <CreateFab label="New table" onClick={() => setCreatingTable(true)} />
-            <CreateTableDialog
-                open={creatingTable}
-                onClose={() => setCreatingTable(false)}
-            />
+            {database
+                ? <DatabaseTables key={database.id} database={database} />
+                : <Typography sx={{ p: 3 }}>Database not found.</Typography>}
         </>
     )
 }

@@ -54,6 +54,7 @@ export default function TableColumn({
                 </IconButton>
                 <TextField
                     id={`table-column-label-${id}`}
+                    autoComplete="off"
                     label="Column label"
                     fullWidth
                     size="small"

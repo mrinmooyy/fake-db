@@ -1,4 +1,4 @@
-import type { Database } from "../types";
+import type { Database, Table } from "../types";
 import { uid } from "../lib/id";
 import { sortDatabases, type SortKey } from '../lib/sortDatabases'
 
@@ -8,6 +8,9 @@ export type Action =
     | { type: 'delete'; id: string }
     | { type: 'sort'; key: SortKey }
     | { type: 'clear' }
+    | { type: 'restoreSnapshot'; databases: Database[] }
+    | { type: 'saveTable'; databaseId: string; table: Table }
+    | { type: 'deleteTable'; databaseId: string; tableId: string }
 
 export function hasDatabaseName(databases: Database[], name: string): boolean {
     const normalizedName = name.trim().toLowerCase()
@@ -33,6 +36,18 @@ export function databasesReducer(state: Database[] | undefined, action: Action):
             return sortDatabases(state, action.key)
         case 'clear':
             return state.length === 0 ? state : []
+        case 'restoreSnapshot':
+            return action.databases
+        case 'saveTable':
+            return state.map((db) => db.id === action.databaseId
+                ? { ...db, tables: db.tables.some((table) => table.id === action.table.id)
+                    ? db.tables.map((table) => table.id === action.table.id ? action.table : table)
+                    : [...db.tables, action.table] }
+                : db)
+        case 'deleteTable':
+            return state.map((db) => db.id === action.databaseId
+                ? { ...db, tables: db.tables.filter((table) => table.id !== action.tableId) }
+                : db)
         default:
             return state
     }

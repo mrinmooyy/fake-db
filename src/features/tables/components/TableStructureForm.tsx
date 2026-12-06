@@ -1,15 +1,16 @@
 import { Box, MenuItem, TextField } from 'atoms'
 import TableColumn from './TableColumn'
-import { useTableStructureForm } from '../hooks/useTableStructureForm'
+import type { useTableStructureForm } from '../hooks/useTableStructureForm'
 import { useColumnDrag } from '../hooks/useColumnDrag'
 import { useColumnReorderAnimation } from '../hooks/useColumnReorderAnimation'
+import { tableColumnRow } from '../tableColumnLayout'
 
-export default function TableStructureForm() {
+export default function TableStructureForm({ form }: { form: ReturnType<typeof useTableStructureForm> }) {
     const {
         tableName, setTableName, columnCount, columnCounts, columns,
         setColumnCount, setColumnType, setColumnLabel, moveColumn,
         primaryKeyId, setPrimaryKeyId,
-    } = useTableStructureForm()
+    } = form
     const { rowRef, draggedCard, startDrag, updateDrag, endDrag } = useColumnDrag(moveColumn)
     useColumnReorderAnimation(rowRef, draggedCard?.id)
 
@@ -18,7 +19,9 @@ export default function TableStructureForm() {
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
                 <TextField
                     id="table-name"
+                    autoComplete="off"
                     label="Table name"
+                    required
                     size="small"
                     value={tableName}
                     onChange={(event) => setTableName(event.target.value)}
@@ -63,12 +66,7 @@ export default function TableStructureForm() {
                     onPointerCancel={endDrag}
                     onLostPointerCapture={endDrag}
                     sx={{
-                        display: 'grid',
-                        gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
-                        gap: { xs: 0.5, sm: 1 },
-                        listStyle: 'none',
-                        m: 0,
-                        p: 0,
+                        ...tableColumnRow,
                         cursor: draggedCard ? 'grabbing' : undefined,
                         userSelect: draggedCard ? 'none' : undefined,
                     }}

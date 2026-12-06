@@ -17,7 +17,7 @@ Keep files small and focused enough for a developer new to the project to unders
 
 ## Domain model
 
-[types.ts](types.ts) defines a `Database` with a string ID, a name, a creation timestamp in epoch milliseconds, and an array of tables. A `Table` currently has a string ID and a name. Creation initializes the table array to empty. The list uses database IDs as React keys and reads table counts directly from that array.
+[types.ts](types.ts) defines a `Database` with a string ID, a name, a creation timestamp in epoch milliseconds, and an array of tables. A `Table` has a string ID, a name, ordered columns with IDs, labels and SQL types, and an optional primary-key column ID. Database creation initializes the table array to empty. The list uses database IDs as React keys and reads table counts directly from that array.
 
 [data/DatabaseList.tsx](data/DatabaseList.tsx) exports two name-only sample entries. The running app starts with an empty collection from the state provider.
 

@@ -20,6 +20,7 @@ export { default as TextField } from "@mui/material/TextField"
 export { default as ToggleButton } from "@mui/material/ToggleButton"
 export { default as ToggleButtonGroup } from "@mui/material/ToggleButtonGroup"
 export { default as Toolbar } from "@mui/material/Toolbar"
+export { default as Tooltip } from "@mui/material/Tooltip"
 export { default as Typography } from "@mui/material/Typography"
 
 //icons
