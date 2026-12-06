@@ -14,7 +14,7 @@ interface Props {
 
 export default function TableColumn({ id, index, type, onTypeChange, onMove, onDragStart, dragPosition }: Props) {
     return (
-        <Box component="li" sx={{ minHeight: dragPosition?.height }}>
+        <Box component="li" data-column-id={id} sx={{ minHeight: dragPosition?.height }}>
             <Box
                 style={dragPosition ? { left: dragPosition.left, top: dragPosition.top, width: dragPosition.width } : undefined}
                 sx={{
@@ -25,7 +25,7 @@ export default function TableColumn({ id, index, type, onTypeChange, onMove, onD
                     pt: 0.5,
                     ...(dragPosition && {
                         position: 'fixed',
-                        zIndex: 1,
+                        zIndex: 2,
                         bgcolor: 'background.paper',
                         boxShadow: 6,
                         pointerEvents: 'none',

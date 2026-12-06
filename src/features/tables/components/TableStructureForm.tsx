@@ -2,10 +2,12 @@ import { Box, MenuItem, TextField } from 'atoms'
 import TableColumn from './TableColumn'
 import { useTableStructureForm } from '../hooks/useTableStructureForm'
 import { useColumnDrag } from '../hooks/useColumnDrag'
+import { useColumnReorderAnimation } from '../hooks/useColumnReorderAnimation'
 
 export default function TableStructureForm() {
     const { columnCount, columnCounts, columns, setColumnCount, setColumnType, moveColumn } = useTableStructureForm()
     const { rowRef, draggedCard, startDrag, updateDrag, endDrag } = useColumnDrag(moveColumn)
+    useColumnReorderAnimation(rowRef, draggedCard?.id)
 
     return (
         <>
