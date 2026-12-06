@@ -1,9 +1,11 @@
 import { Box, MenuItem, TextField } from 'atoms'
-import { columnTypes } from '../columnTypes'
+import TableColumn from './TableColumn'
 import { useTableStructureForm } from '../hooks/useTableStructureForm'
+import { useColumnDrag } from '../hooks/useColumnDrag'
 
 export default function TableStructureForm() {
-    const { columnCount, columnCounts, columns, setColumnCount, setColumnType } = useTableStructureForm()
+    const { columnCount, columnCounts, columns, setColumnCount, setColumnType, moveColumn } = useTableStructureForm()
+    const { rowRef, draggedCard, startDrag, updateDrag, endDrag } = useColumnDrag(moveColumn)
 
     return (
         <>
@@ -23,7 +25,12 @@ export default function TableStructureForm() {
             <Box sx={{ mt: 3, overflowX: 'auto' }}>
                 <Box
                     component="ul"
+                    ref={rowRef}
                     aria-label="Table columns"
+                    onPointerMove={updateDrag}
+                    onPointerUp={endDrag}
+                    onPointerCancel={endDrag}
+                    onLostPointerCapture={endDrag}
                     sx={{
                         display: 'grid',
                         gridTemplateColumns: `repeat(${columnCount}, minmax(160px, 1fr))`,
@@ -33,28 +40,21 @@ export default function TableStructureForm() {
                         listStyle: 'none',
                         m: 0,
                         p: 0,
+                        cursor: draggedCard ? 'grabbing' : undefined,
+                        userSelect: draggedCard ? 'none' : undefined,
                     }}
                 >
-                    {columns.map((type, index) => (
-                        <Box
-                            component="li"
-                            key={index}
-                            sx={{ border: 1, borderColor: 'divider', borderRadius: 1, p: 2 }}
-                        >
-                            <TextField
-                                id={`table-column-type-${index + 1}`}
-                                label={`Column ${index + 1} type`}
-                                select
-                                fullWidth
-                                size="small"
-                                value={type}
-                                onChange={(event) => setColumnType(index, event.target.value)}
-                            >
-                                {columnTypes.map((option) => (
-                                    <MenuItem key={option} value={option}>{option}</MenuItem>
-                                ))}
-                            </TextField>
-                        </Box>
+                    {columns.map((column, index) => (
+                        <TableColumn
+                            key={column.id}
+                            id={column.id}
+                            index={index}
+                            type={column.type}
+                            onTypeChange={setColumnType}
+                            onMove={moveColumn}
+                            onDragStart={startDrag}
+                            dragPosition={draggedCard?.id === column.id ? draggedCard : null}
+                        />
                     ))}
                 </Box>
             </Box>

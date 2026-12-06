@@ -8,6 +8,8 @@ The shared Toast uses the Material UI `Snackbar` and `Alert` exports.
 
 The creation controls use the Material UI `Fab`, `AddIcon`, and `CloseIcon` exports.
 
+The table column grip uses the Material UI `DragIndicatorIcon` export.
+
 ## Keeping this README current
 
 When you change code, configuration, or behavior covered by this README, update this README in the same change. Update any other project READMEs the change affects.

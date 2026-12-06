@@ -25,6 +25,7 @@ export { default as Typography } from "@mui/material/Typography"
 //icons
 export { default as AddIcon } from "@mui/icons-material/Add"
 export { default as CloseIcon } from "@mui/icons-material/Close"
+export { default as DragIndicatorIcon } from "@mui/icons-material/DragIndicator"
 export { default as FolderIcon } from "@mui/icons-material/Folder"
 export { default as GridViewIcon } from "@mui/icons-material/GridView"
 export { default as ViewListIcon } from "@mui/icons-material/ViewList"

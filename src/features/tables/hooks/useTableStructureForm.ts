@@ -5,20 +5,37 @@ const columnCounts = Array.from({ length: 5 }, (_, index) => index + 1)
 
 export function useTableStructureForm() {
     const [columnCount, setColumnCount] = useState(columnCounts[0])
-    const [types, setTypes] = useState<ColumnType[]>(() => columnCounts.map(() => 'VARCHAR'))
+    const [columns, setColumns] = useState<{ id: number; type: ColumnType }[]>(
+        () => columnCounts.map((id) => ({ id, type: 'VARCHAR' })),
+    )
 
-    function setColumnType(index: number, value: string) {
+    function setColumnType(id: number, value: string) {
         const type = columnTypes.find((option) => option === value)
         if (type) {
-            setTypes((current) => current.map((entry, position) => position === index ? type : entry))
+            setColumns((current) => current.map((column) => column.id === id ? { ...column, type } : column))
         }
+    }
+
+    function moveColumn(id: number, to: number) {
+        if (to < 0 || to >= columnCount) return
+
+        setColumns((current) => {
+            const from = current.findIndex((column) => column.id === id)
+            if (from < 0 || from >= columnCount || from === to) return current
+
+            const next = [...current]
+            const [column] = next.splice(from, 1)
+            next.splice(to, 0, column)
+            return next
+        })
     }
 
     return {
         columnCount,
         columnCounts,
-        columns: types.slice(0, columnCount),
+        columns: columns.slice(0, columnCount),
         setColumnCount,
         setColumnType,
+        moveColumn,
     }
 }
