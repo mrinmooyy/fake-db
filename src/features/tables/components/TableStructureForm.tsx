@@ -1,8 +1,9 @@
-import { Box, MenuItem, TextField, Typography } from 'atoms'
+import { Box, MenuItem, TextField } from 'atoms'
+import { columnTypes } from '../columnTypes'
 import { useTableStructureForm } from '../hooks/useTableStructureForm'
 
 export default function TableStructureForm() {
-    const { columnCount, columnCounts, columns, setColumnCount } = useTableStructureForm()
+    const { columnCount, columnCounts, columns, setColumnCount, setColumnType } = useTableStructureForm()
 
     return (
         <>
@@ -25,7 +26,7 @@ export default function TableStructureForm() {
                     aria-label="Table columns"
                     sx={{
                         display: 'grid',
-                        gridTemplateColumns: `repeat(${columnCount}, minmax(112px, 1fr))`,
+                        gridTemplateColumns: `repeat(${columnCount}, minmax(160px, 1fr))`,
                         width: 'max-content',
                         minWidth: '100%',
                         gap: 1,
@@ -34,13 +35,25 @@ export default function TableStructureForm() {
                         p: 0,
                     }}
                 >
-                    {columns.map((column) => (
+                    {columns.map((type, index) => (
                         <Box
                             component="li"
-                            key={column}
+                            key={index}
                             sx={{ border: 1, borderColor: 'divider', borderRadius: 1, p: 2 }}
                         >
-                            <Typography variant="body2">Column {column}</Typography>
+                            <TextField
+                                id={`table-column-type-${index + 1}`}
+                                label={`Column ${index + 1} type`}
+                                select
+                                fullWidth
+                                size="small"
+                                value={type}
+                                onChange={(event) => setColumnType(index, event.target.value)}
+                            >
+                                {columnTypes.map((option) => (
+                                    <MenuItem key={option} value={option}>{option}</MenuItem>
+                                ))}
+                            </TextField>
                         </Box>
                     ))}
                 </Box>
